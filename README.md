@@ -1,0 +1,35 @@
+# Reading Around the World
+
+A lightweight, multi-page site for the reading challenge. It uses the country challenge CSV, the `Books … .csv` catalog, and country Markdown files in `Books and countries database/`.
+
+## Build the country data
+
+After changing either CSV or country notes, regenerate the JSON data used by the site:
+
+```sh
+ruby scripts/build-data.rb
+```
+
+## Run locally
+
+The browser needs to fetch the JSON data, so open the site through a local web server rather than directly as a `file://` page:
+
+```sh
+ruby -run -e httpd . -p 8000
+```
+
+Then visit `http://localhost:8000`. The interactive map, typefaces, and flag images use third-party CDN resources, so those features need an internet connection. If the machine used to rebuild the data has the `iso-codes` package installed, the build also adds ISO country codes for the flag images; countries without a code still show a readable flag placeholder.
+
+## Pages
+
+- `index.html` — challenge home and collapsible introduction
+- `explore.html` — interactive map and expandable country flags with suggestions
+- `books.html` — book catalog with bookshelf and table views
+- `reading-list.html` — locally saved titles and their linked countries
+- `country.html?name=…` — country facts, prepared context, and connected books
+- `reviews.html` — reader notes
+
+## Visitor data
+
+Read-country selections, saved books, and reader notes are saved in that visitor's browser using `localStorage`. They are private to that browser and are not shared with other visitors. A shared review wall or accounts would need a server-side database and moderation.
+# reading_world
