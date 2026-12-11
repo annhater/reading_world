@@ -33,6 +33,7 @@
   let selectedRating = 0;
   let mapPaths = null;
   let mapMarkers = null;
+  let mapRegionPaths = null;
   let mapZoom = null;
   let mapSvg = null;
   let toastTimer;
@@ -579,7 +580,48 @@
       "hong kong": "China, Hong Kong Special Administrative Region",
       "w sahara": "Western Sahara (disputed)[note 3]",
       "western sahara": "Western Sahara (disputed)[note 3]",
-      "u s minor outlying is": "United States Minor Outlying Islands"
+      "gaza": "State of Palestine",
+      "west bank": "State of Palestine",
+      "n cyprus": "Cyprus",
+      "u s minor outlying is": "United States Minor Outlying Islands",
+      "vatican": "Holy See [Vatican City]",
+      "marshall is": "Marshall Islands",
+      "n mariana is": "Northern Mariana Islands",
+      "u s virgin is": "United States Virgin Islands",
+      "s geo and the is": "South Georgia and the South Sandwich Islands",
+      "br indian ocean ter": "British Indian Ocean Territory",
+      "pitcairn is": "Pitcairn [Pitcairn Islands]",
+      "falkland is": "Falkland Islands (Malvinas)",
+      "cayman is": "Cayman Islands",
+      "british virgin is": "British Virgin Islands",
+      "turks and caicos is": "Turks and Caicos Islands",
+      "united kingdom": "United Kingdom of Great Britain and Northern Ireland",
+      "turkey": "Türkiye",
+      "tanzania": "United Republic of Tanzania",
+      "syria": "Syrian Arab Republic",
+      "s sudan": "South Sudan",
+      "solomon is": "Solomon Islands",
+      "st vin and gren": "Saint Vincent and the Grenadines",
+      "st kitts and nevis": "Saint Kitts and Nevis",
+      "cook is": "Cook Islands",
+      "moldova": "Republic of Moldova",
+      "macedonia": "North Macedonia",
+      "laos": "Lao People's Democratic Republic (Laos)",
+      "palestine": "State of Palestine",
+      "gambia": "The Gambia",
+      "st pierre and miquelon": "Saint Pierre and Miquelon",
+      "wallis and futuna is": "Wallis and Futuna Islands",
+      "st martin": "Saint Martin (French part)",
+      "st barthelemy": "Saint Barthélemy",
+      "fr polynesia": "French Polynesia",
+      "eq guinea": "Equatorial Guinea",
+      "dominican rep": "Dominican Republic",
+      "faeroe is": "Faroe Islands",
+      "central african rep": "Central African Republic",
+      "brunei": "Brunei Darussalam",
+      "bosnia and herz": "Bosnia and Herzegovina",
+      "heard i and mcdonald is": "Heard Island and McDonald Islands",
+      "antigua and barb": "Antigua and Barbuda"
     };
     return countryForName(mapAliases[normalize(name)] || aliases[normalize(name)]);
   }
@@ -603,6 +645,25 @@
         .attr("aria-label", feature => {
           const country = matchMapCountry(feature.properties.name);
           return country ? `${country.name}${readCountries.has(country.name) ? ", read" : ""}` : feature.properties.name;
+        });
+    }
+    if (mapRegionPaths) {
+      mapRegionPaths
+        .attr("class", feature => {
+          const country = feature.properties.kind === "disputed"
+            ? matchMapCountry(feature.properties.name)
+            : countryForName(feature.properties.name);
+          const state = country && readCountries.has(country.name) ? " is-read" : "";
+          return `map-region${feature.properties.kind === "disputed" ? " is-disputed" : " is-separate"}${state}`;
+        })
+        .attr("aria-label", feature => {
+          const country = feature.properties.kind === "disputed"
+            ? matchMapCountry(feature.properties.name)
+            : countryForName(feature.properties.name);
+          const readLabel = country && readCountries.has(country.name) ? ", read" : "";
+          return feature.properties.kind === "disputed"
+            ? `${feature.properties.name}, disputed territory${readLabel}`
+            : `${feature.properties.name}${readLabel}`;
         });
     }
   }
@@ -631,9 +692,13 @@
       return;
     }
     try {
-      const response = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json");
-      if (!response.ok) throw new Error(`Map data request failed with status ${response.status}`);
-      const topology = await response.json();
+      const [mapResponse, regionsResponse] = await Promise.all([
+        fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"),
+        fetch("data/map-regions.json")
+      ]);
+      if (!mapResponse.ok) throw new Error(`Map data request failed with status ${mapResponse.status}`);
+      if (!regionsResponse.ok) throw new Error(`Map region request failed with status ${regionsResponse.status}`);
+      const [topology, mapRegions] = await Promise.all([mapResponse.json(), regionsResponse.json()]);
       const geojson = window.topojson.feature(topology, topology.objects.countries);
       const width = 960;
       const height = 490;
@@ -692,7 +757,40 @@
             openMapCountry(feature);
           }
         });
-      mapMarkers.append("title").text(feature => `${feature.properties.name} (small country marker)`);
+      mapMarkers.append("title").text(feature => feature.properties.name);
+      mapSvg.append("defs");
+      const disputedPattern = (id, background, stripe) => {
+        const pattern = mapSvg.select("defs").append("pattern")
+          .attr("id", id)
+          .attr("patternUnits", "userSpaceOnUse")
+          .attr("width", 7)
+          .attr("height", 7);
+        pattern.append("rect").attr("width", 7).attr("height", 7).attr("fill", background);
+        pattern.append("path")
+          .attr("d", "M-1,1 l2,-2 M0,7 l7,-7 M6,8 l2,-2")
+          .attr("stroke", stripe)
+          .attr("stroke-width", 1.5);
+      };
+      disputedPattern("map-disputed-unread", "#dfe7df", "#75847c");
+      disputedPattern("map-disputed-read", "#64845c", "#e7eee4");
+      mapRegionPaths = layer.selectAll("path.map-region")
+        .data(mapRegions.features)
+        .join("path")
+        .attr("class", "map-region")
+        .attr("d", projectedPath)
+        .attr("tabindex", 0)
+        .attr("role", "button")
+        .on("click", (event, feature) => {
+          event.stopPropagation();
+          openMapCountry(feature);
+        })
+        .on("keydown", (event, feature) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openMapCountry(feature);
+          }
+        });
+      mapRegionPaths.append("title").text(feature => feature.properties.name);
       mapZoom = window.d3.zoom()
         .scaleExtent([1, 16])
         .translateExtent([[0, 0], [width, height]])

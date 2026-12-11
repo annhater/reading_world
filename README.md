@@ -22,10 +22,12 @@ Then visit `http://localhost:8000`. The interactive map, typefaces, and flag ima
 
 The bonus-country CSV is imported alongside the main challenge list. These entries are tagged as advanced options and included in the atlas and reading-progress totals.
 
+The atlas's separate French Guiana region and disputed-area overlays use selected 1:10m Natural Earth geometries, which are public domain. The overlays mark Crimea, Kosovo, Western Sahara, Taiwan, Gaza, the West Bank, Northern Cyprus, Somaliland, and the Golan Heights without assigning them the underlying country's map fill. A read state remains visible through the hatch pattern where the territory also has a challenge entry.
+
 ## Pages
 
 - `index.html` — challenge home and collapsible introduction
-- `explore.html` — zoomable atlas with small-country markers, synced reading progress, and expandable country flags with suggestions; bonus entries are tagged as advanced options
+- `explore.html` — zoomable atlas with small-country markers, synced reading progress, and expandable country flags with suggestions; French Guiana is shown as its own challenge region, and selected disputed areas use neutral hatching
 - `books.html` — book catalog with bookshelf and table views
 - `reading-list.html` — locally saved titles and their linked countries
 - `country.html?name=…` — country facts, prepared context, and connected books
