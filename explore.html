@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7ef">
   <title>Explore countries — Reading Around the World</title><link rel="icon" type="image/svg+xml" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=map-4">
 </head>
 <body data-page="explore">
   <header class="site-header"><a class="brand" href="index.html" aria-label="Reading Around the World home"><span class="brand-logo" aria-hidden="true"><img src="assets/icons/brand-mark.png" alt=""></span><span class="brand-name">Reading<br>the world</span></a><nav class="main-nav" aria-label="Main navigation"><a href="explore.html" aria-current="page">Explore</a><a href="books.html">Bookshelf</a><a href="reading-list.html">Want to read <span class="nav-count" data-wishlist-count>0</span></a><a href="reviews.html">Reader notes</a></nav></header>
@@ -13,7 +13,7 @@
     <section class="explore-progress" aria-label="Your reading progress"><div class="progress-card"><div class="progress-card-head"><div><span class="mini-label">YOUR PERSONAL ATLAS</span><h3><span id="progress-count">0</span> <span class="quiet">of <span id="total-countries">—</span> countries</span></h3></div><span class="progress-percent" id="progress-percent">0%</span></div><div class="progress-track"><span id="progress-fill"></span></div><div id="continent-progress" class="continent-progress"></div><p class="privacy-note"><span aria-hidden="true">◉</span> Your reading journey stays on this device.</p></div></section>
     <section class="section explore-section page-section">
       <div class="section-heading"><div><p class="eyebrow">The world, one book at a time</p><h2>Your reading atlas</h2></div><div class="map-legend"><span><i class="legend-dot unread-dot"></i>To explore</span><span><i class="legend-dot read-dot"></i>Read</span></div></div>
-      <div class="map-card full-map-card"><div class="map-stage" id="world-map"><div class="map-loading" id="map-loading"><span class="loading-mark">✳</span><span>Bringing the atlas to life…</span></div></div><div class="map-foot"><span>Choose a country on the map or open a flag below.</span><span class="map-source">Tap a country for its reading ideas</span></div></div>
+      <div class="map-card full-map-card"><div class="map-stage" id="world-map"><div class="map-loading" id="map-loading"><span class="loading-mark">✳</span><span>Bringing the atlas to life…</span></div></div><div class="map-controls" role="group" aria-label="Map zoom controls"><button id="map-zoom-in" type="button" aria-label="Zoom in">+</button><button id="map-zoom-out" type="button" aria-label="Zoom out">−</button><button id="map-zoom-reset" type="button">Reset map</button><span>Scroll to zoom · drag to pan</span></div><div class="map-foot"><span>Choose a country on the map or open a flag below.</span><span class="map-source">Small countries have clickable markers</span></div></div>
       <div class="country-browser-toolbar">
         <label class="search-field"><span aria-hidden="true">⌕</span><input id="country-search" type="search" placeholder="Search countries, books…" autocomplete="off"></label>
         <label class="select-wrap"><span class="sr-only">Filter countries by continent</span><select id="country-continent"><option value="">All continents</option></select></label>
@@ -25,6 +25,6 @@
     </section>
   </main>
   <footer class="site-footer"><a class="brand footer-brand" href="index.html" aria-label="Reading Around the World home"><span class="brand-logo" aria-hidden="true"><img src="assets/icons/brand-mark.png" alt=""></span><span class="brand-name">Reading<br>the world</span></a><p>Created by Perova Anna, Chill Book Club host.</p><a href="index.html" class="back-top">Back home ↑</a></footer>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script><script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script><script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script><script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script><script src="script.js?v=map-4"></script>
 </body>
 </html>

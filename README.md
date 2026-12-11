@@ -23,7 +23,7 @@ Then visit `http://localhost:8000`. The interactive map, typefaces, and flag ima
 ## Pages
 
 - `index.html` — challenge home and collapsible introduction
-- `explore.html` — interactive map and expandable country flags with suggestions
+- `explore.html` — zoomable atlas with small-country markers, synced reading progress, and expandable country flags with suggestions
 - `books.html` — book catalog with bookshelf and table views
 - `reading-list.html` — locally saved titles and their linked countries
 - `country.html?name=…` — country facts, prepared context, and connected books

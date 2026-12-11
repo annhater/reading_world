@@ -109,13 +109,19 @@ h1, h2, h3, blockquote { font-family: "Playfair Display", Georgia, serif; font-w
 .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #d9e3da; }
 .read-dot { background: var(--green); }
 .map-stage { position: relative; min-height: 340px; margin-top: 15px; overflow: hidden; background: #eff5f2; border-radius: 3px; }
-.map-stage svg { display: block; width: 100%; height: 100%; min-height: 340px; }
-.map-stage path { stroke: #f8faf5; stroke-width: .55px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .2s, opacity .2s; }
+.map-stage svg { display: block; width: 100%; height: 100%; min-height: 340px; touch-action: none; user-select: none; }
+.map-stage path { stroke: #f8faf5; stroke-width: .7px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .2s, opacity .2s; }
+.map-stage path.map-boundaries { fill: none; stroke: #f5f8f2; stroke-width: 1px; pointer-events: none; }
 .map-stage path:hover { fill: #c97d58 !important; }
 .map-stage path.is-read { fill: #64845c; }
-.map-stage path.is-suggested { fill: #bdd2ca; }
+.map-stage path.is-suggested { fill: #a9c5ba; }
 .map-stage path.is-unmatched { fill: #dfe7df; }
 .map-stage path:focus { outline: none; stroke: var(--blue-deep); stroke-width: 2px; }
+.map-stage .map-layer { cursor: grab; }
+.map-stage .map-layer:active { cursor: grabbing; }
+.map-stage .map-marker { fill: var(--orange); stroke: #fffefa; stroke-width: 1.5px; vector-effect: non-scaling-stroke; cursor: pointer; }
+.map-stage .map-marker.is-read { fill: var(--green-deep); }
+.map-stage .map-marker:hover, .map-stage .map-marker:focus { stroke: var(--blue-deep); stroke-width: 2.5px; outline: none; }
 .map-loading { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; color: var(--ink-soft); font-size: 11px; }
 .loading-mark { color: var(--green); font-size: 27px; animation: turn 3s linear infinite; }
 @keyframes turn { to { transform: rotate(360deg); } }
@@ -341,6 +347,11 @@ h1, h2, h3, blockquote { font-family: "Playfair Display", Georgia, serif; font-w
 .page-section .section-heading { margin-bottom: 20px; }
 .full-map-card { padding: 15px 18px 12px; }
 .full-map-card .map-stage, .full-map-card .map-stage svg { min-height: 390px; }
+.map-controls { display: flex; align-items: center; gap: 6px; margin-top: 9px; }
+.map-controls button { min-width: 30px; height: 28px; padding: 0 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--blue-deep); background: var(--white); font-size: 12px; cursor: pointer; }
+.map-controls button:hover { border-color: var(--green); background: var(--green-pale); }
+.map-controls #map-zoom-reset { font-size: 9px; }
+.map-controls span { margin-left: auto; color: #7a8a82; font-size: 8px; }
 .country-browser-toolbar, .book-controls { display: flex; align-items: center; gap: 10px; margin: 24px 0 14px; }
 .country-browser-toolbar .search-field, .book-controls .search-field { flex: 1 1 260px; max-width: 440px; }
 .country-browser-toolbar .select-wrap select, .book-controls .select-wrap select { min-width: 145px; }

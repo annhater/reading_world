@@ -30,6 +30,9 @@
   let reviews = [];
   let selectedRating = 0;
   let mapPaths = null;
+  let mapMarkers = null;
+  let mapZoom = null;
+  let mapSvg = null;
   let toastTimer;
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -259,6 +262,7 @@
         else readCountries.add(country.name);
         save(READ_KEY, [...readCountries]);
         updateProgress();
+        updateMapStyles();
         renderExplore();
       });
       const wikiLink = document.createElement("a");
@@ -480,6 +484,8 @@
       if (readCountries.has(country.name)) readCountries.delete(country.name);
       else readCountries.add(country.name);
       save(READ_KEY, [...readCountries]);
+      updateProgress();
+      updateMapStyles();
       renderCountryPage();
     });
     actions.append(toggle);
@@ -577,6 +583,30 @@
         const country = matchMapCountry(feature.properties.name);
         return country ? `${country.name}${readCountries.has(country.name) ? ", read" : ""}` : `${feature.properties.name}, no challenge entry`;
       });
+    if (mapMarkers) {
+      mapMarkers
+        .attr("class", feature => `map-marker${readCountries.has(matchMapCountry(feature.properties.name)?.name) ? " is-read" : ""}`)
+        .attr("aria-label", feature => {
+          const country = matchMapCountry(feature.properties.name);
+          return country ? `${country.name}${readCountries.has(country.name) ? ", read" : ""}` : feature.properties.name;
+        });
+    }
+  }
+
+  function openMapCountry(feature) {
+    const country = matchMapCountry(feature.properties.name);
+    if (country) location.href = countryPageUrl(country);
+    else showMessage(`No challenge entry is available for ${feature.properties.name} yet.`);
+  }
+
+  function addMapZoomControls() {
+    const zoomIn = $("#map-zoom-in");
+    const zoomOut = $("#map-zoom-out");
+    const reset = $("#map-zoom-reset");
+    if (!mapSvg || !mapZoom || !zoomIn || !zoomOut || !reset) return;
+    zoomIn.addEventListener("click", () => mapSvg.transition().duration(220).call(mapZoom.scaleBy, 1.5));
+    zoomOut.addEventListener("click", () => mapSvg.transition().duration(220).call(mapZoom.scaleBy, 1 / 1.5));
+    reset.addEventListener("click", () => mapSvg.transition().duration(260).call(mapZoom.transform, window.d3.zoomIdentity));
   }
 
   async function renderMap() {
@@ -587,7 +617,7 @@
       return;
     }
     try {
-      const response = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+      const response = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json");
       if (!response.ok) throw new Error(`Map data request failed with status ${response.status}`);
       const topology = await response.json();
       const geojson = window.topojson.feature(topology, topology.objects.countries);
@@ -595,28 +625,69 @@
       const height = 490;
       const projection = window.d3.geoNaturalEarth1().fitExtent([[8, 8], [width - 8, height - 8]], geojson);
       const path = window.d3.geoPath(projection);
-      const svg = window.d3.select("#world-map").append("svg")
+      mapSvg = window.d3.select("#world-map").append("svg")
         .attr("viewBox", `0 0 ${width} ${height}`)
-        .attr("role", "img")
+        .attr("role", "group")
         .attr("aria-label", "Interactive world map. Select a country to see its reading suggestions.");
-      mapPaths = svg.selectAll("path").data(geojson.features).join("path")
-        .attr("d", path)
+      const layer = mapSvg.append("g").attr("class", "map-layer");
+      const projectedPath = window.d3.geoPath(projection);
+      mapPaths = layer.selectAll("path").data(geojson.features).join("path")
+        .attr("d", projectedPath)
+        .attr("tabindex", 0)
+        .attr("role", "button")
+        .attr("aria-label", feature => feature.properties.name)
+        .on("click", (event, feature) => openMapCountry(feature))
+        .on("keydown", (event, feature) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openMapCountry(feature);
+          }
+        });
+      mapPaths.append("title").text(feature => feature.properties.name);
+      layer.append("path")
+        .datum(window.topojson.mesh(topology, topology.objects.countries, (a, b) => a !== b))
+        .attr("class", "map-boundaries")
+        .style("fill", "none")
+        .style("stroke", "#f5f8f2")
+        .style("stroke-width", "1px")
+        .style("pointer-events", "none")
+        .attr("d", projectedPath);
+      const smallCountries = geojson.features.filter(feature => {
+        const bounds = projectedPath.bounds(feature);
+        const boxWidth = bounds[1][0] - bounds[0][0];
+        const boxHeight = bounds[1][1] - bounds[0][1];
+        return Math.max(boxWidth, boxHeight) < 9 || boxWidth * boxHeight < 42;
+      });
+      mapMarkers = layer.selectAll("circle.map-marker")
+        .data(smallCountries.filter(feature => matchMapCountry(feature.properties.name)))
+        .join("circle")
+        .attr("class", "map-marker")
+        .attr("cx", feature => projection(window.d3.geoCentroid(feature))[0])
+        .attr("cy", feature => projection(window.d3.geoCentroid(feature))[1])
+        .attr("r", 4)
         .attr("tabindex", 0)
         .attr("role", "button")
         .attr("aria-label", feature => feature.properties.name)
         .on("click", (event, feature) => {
-          const country = matchMapCountry(feature.properties.name);
-          if (country) location.href = countryPageUrl(country);
-          else showMessage(`No challenge entry is available for ${feature.properties.name} yet.`);
+          event.stopPropagation();
+          openMapCountry(feature);
         })
         .on("keydown", (event, feature) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
-            const country = matchMapCountry(feature.properties.name);
-            if (country) location.href = countryPageUrl(country);
+            openMapCountry(feature);
           }
         });
-      mapPaths.append("title").text(feature => feature.properties.name);
+      mapMarkers.append("title").text(feature => `${feature.properties.name} (small country marker)`);
+      mapZoom = window.d3.zoom()
+        .scaleExtent([1, 16])
+        .translateExtent([[0, 0], [width, height]])
+        .on("zoom", event => {
+          layer.attr("transform", event.transform);
+          mapMarkers.attr("r", 4.2 / event.transform.k);
+        });
+      mapSvg.call(mapZoom).on("dblclick.zoom", null);
+      addMapZoomControls();
       updateMapStyles();
       loading.remove();
     } catch (error) {
