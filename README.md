@@ -1,10 +1,10 @@
 # Reading Around the World
 
-A lightweight, multi-page site for the reading challenge. It uses the country challenge CSV, the `Books … .csv` catalog, and country Markdown files in `Books and countries database/`.
+A lightweight, multi-page site for the reading challenge. It uses the country challenge CSV, the `Bonus countries … .csv` list, the `Books … .csv` catalog, and country Markdown files in `Books and countries database/`.
 
 ## Build the country data
 
-After changing either CSV or country notes, regenerate the JSON data used by the site:
+After changing any source CSV or country notes, regenerate the JSON data used by the site:
 
 ```sh
 ruby scripts/build-data.rb
@@ -20,10 +20,12 @@ ruby -run -e httpd . -p 8000
 
 Then visit `http://localhost:8000`. The interactive map, typefaces, and flag images use third-party CDN resources, so those features need an internet connection. If the machine used to rebuild the data has the `iso-codes` package installed, the build also adds ISO country codes for the flag images; countries without a code still show a readable flag placeholder.
 
+The bonus-country CSV is imported alongside the main challenge list. These entries are tagged as advanced options and included in the atlas and reading-progress totals.
+
 ## Pages
 
 - `index.html` — challenge home and collapsible introduction
-- `explore.html` — zoomable atlas with small-country markers, synced reading progress, and expandable country flags with suggestions
+- `explore.html` — zoomable atlas with small-country markers, synced reading progress, and expandable country flags with suggestions; bonus entries are tagged as advanced options
 - `books.html` — book catalog with bookshelf and table views
 - `reading-list.html` — locally saved titles and their linked countries
 - `country.html?name=…` — country facts, prepared context, and connected books

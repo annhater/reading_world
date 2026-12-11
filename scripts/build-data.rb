@@ -10,8 +10,14 @@ ROOT = File.expand_path("..", __dir__)
 DATABASE = File.join(ROOT, "Books and countries database")
 CSV_PATH = File.join(ROOT, "Books and countries database 22884b581f708076918eff8e101fb7dd.csv")
 BOOK_CSV_PATH = File.join(ROOT, "Books 22984b581f70802babaee84e6604eb9d.csv")
+BONUS_CSV_PATH = File.join(ROOT, "Bonus countries 22884b581f708006a7ffdb889da0bbd2.csv")
 ISO_CODES_PATH = "/usr/share/iso-codes/json/iso_3166-1.json"
 OUTPUT_PATH = File.join(ROOT, "data", "countries.json")
+BONUS_GEOGRAPHY_DEFAULTS = {
+  "kosovo" => { "continent" => "Europe", "subregion" => "Southern Europe" },
+  "republic of china taiwan" => { "continent" => "Asia", "subregion" => "Eastern Asia" },
+  "kurdistan" => { "continent" => "Asia", "subregion" => "Western Asia" }
+}.freeze
 
 def normalize(value)
   value.to_s
@@ -87,6 +93,7 @@ def flag_code_for(country, iso_names)
     "holy see vatican city" => "VA",
     "iran islamic republic of" => "IR",
     "republic of korea south korea" => "KR",
+    "republic of china taiwan" => "TW",
     "lao people s democratic republic laos" => "LA",
     "micronesia federated states of" => "FM",
     "moldova republic of" => "MD",
@@ -135,6 +142,7 @@ unless File.file?(CSV_PATH)
   abort "Could not find the challenge CSV: #{CSV_PATH}"
 end
 abort "Could not find the book catalog CSV: #{BOOK_CSV_PATH}" unless File.file?(BOOK_CSV_PATH)
+abort "Could not find the bonus country CSV: #{BONUS_CSV_PATH}" unless File.file?(BONUS_CSV_PATH)
 
 pages = country_page_index
 countries = CSV.read(CSV_PATH, headers: true, encoding: "bom|utf-8")
@@ -154,6 +162,34 @@ countries = CSV.read(CSV_PATH, headers: true, encoding: "bom|utf-8")
     "lenaRead" => row["Lena"].to_s.strip
   }.merge(details_for(name, pages))
 end
+
+bonus_countries = CSV.read(BONUS_CSV_PATH, headers: true, encoding: "bom|utf-8")
+                     .filter_map do |row|
+  name = row["Name"].to_s.strip
+  next if name.empty? || name.casecmp("Country").zero?
+
+  geography = BONUS_GEOGRAPHY_DEFAULTS.fetch(normalize(name), {})
+  source_region = row["Continent"].to_s.strip
+  continent = source_region.empty? ? geography.fetch("continent", "") : source_region
+  subregion = row["Geographical subregions"].to_s.strip
+  if subregion.empty?
+    subregion = geography.fetch("subregion", "")
+    subregion = source_region if subregion.empty? && !source_region.empty? &&
+                                 !%w[africa asia europe australia oceania antarctica north\ america south\ america n\ america s\ america].include?(normalize(source_region))
+  end
+
+  {
+    "name" => name,
+    "number" => row["Number"].to_s.strip,
+    "continent" => continent,
+    "subregion" => subregion,
+    "languages" => "",
+    "bookOptions" => row["Book options"].to_s.strip,
+    "chosenBook" => row["Chosen book"].to_s.strip,
+    "isBonus" => true
+  }.merge(details_for(name, pages))
+end
+countries.concat(bonus_countries)
 
 iso_names = if File.file?(ISO_CODES_PATH)
               JSON.parse(File.read(ISO_CODES_PATH)).fetch("3166-1").each_with_object({}) do |entry, names|
@@ -200,4 +236,4 @@ FileUtils.mkdir_p(File.dirname(OUTPUT_PATH)) unless Dir.exist?(File.dirname(OUTP
 output = { "countries" => countries, "books" => books }
 File.write(OUTPUT_PATH, JSON.pretty_generate(output) + "\n", mode: "w:UTF-8")
 wiki_count = countries.count { |country| !country.fetch("wiki", "").empty? }
-puts "Built #{countries.length} country records, #{books.length} catalog books (#{wiki_count} with wiki excerpts) at #{OUTPUT_PATH}"
+puts "Built #{countries.length} country records (#{bonus_countries.length} bonus), #{books.length} catalog books (#{wiki_count} with wiki excerpts) at #{OUTPUT_PATH}"

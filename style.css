@@ -367,6 +367,8 @@ h1, h2, h3, blockquote { font-family: "Playfair Display", Georgia, serif; font-w
 .flag-fallback { color: var(--green-deep); font-family: "Playfair Display", serif; font-size: 12px; }
 .flag-large { flex: 0 0 118px; width: 118px; height: 78px; box-shadow: var(--shadow); }
 .country-card-name { min-width: 0; flex: 1; font-family: "Playfair Display", serif; font-size: 13px; font-weight: 600; line-height: 1.25; }
+.country-bonus-tag { flex: 0 0 auto; padding: 4px 6px; border-radius: 2px; color: var(--blue-deep); background: #e4edf0; font-size: 8px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.country-page-bonus { display: inline-flex; margin-top: 8px; }
 .country-read-mark, .country-chevron { color: var(--green-deep); font-size: 8px; white-space: nowrap; }
 .country-chevron { font-size: 14px; }
 .country-card-panel { padding: 4px 12px 13px; border-top: 1px solid #e8ede6; }

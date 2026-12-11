@@ -1,16 +1,18 @@
 (() => {
   "use strict";
 
-  const DATA_URL = "data/countries.json";
+  const DATA_URL = "data/countries.json?v=bonus-4";
   const READ_KEY = "reading-world:read-countries";
   const WISHLIST_KEY = "reading-world:wishlist";
   const REVIEW_KEY = "reading-world:reader-notes";
-  const continents = ["Africa", "Asia", "Europe", "North America", "Oceania", "South America"];
+  const continents = ["Africa", "Antarctica", "Asia", "Europe", "North America", "Oceania", "Other", "South America"];
   const aliases = {
     "dem rep congo": "democratic republic of the congo dr congo",
     "czech republic": "czechia czech republic",
     "ivory coast": "cote d ivoire ivory coast",
+    "north korea": "democratic people s republic of korea north korea",
     "republic of korea": "republic of korea south korea",
+    "taiwan": "republic of china taiwan",
     "russia": "russian federation",
     "south korea": "republic of korea south korea",
     "swaziland": "eswatini swaziland",
@@ -91,9 +93,13 @@
 
   function displayContinent(continent) {
     const key = normalize(continent);
-    if (key === "n america" || key === "north america") return "North America";
+    if (key === "antarctica") return "Antarctica";
+    if (key === "n america" || key === "north america" || key === "northern america" || key === "caribbean") return "North America";
     if (key === "s america" || key === "south america") return "South America";
-    if (key === "australia" || key === "oceania") return "Oceania";
+    if (["australia", "australia and new zealand", "oceania", "micronesia", "polynesia", "melanesia"].includes(key)) return "Oceania";
+    if (key.endsWith(" africa")) return "Africa";
+    if (key.endsWith(" asia")) return "Asia";
+    if (key.endsWith(" europe")) return "Europe";
     return continent || "Other";
   }
 
@@ -231,6 +237,7 @@
       const details = make("details", `country-card${readCountries.has(country.name) ? " is-read" : ""}`);
       const summary = document.createElement("summary");
       summary.append(makeFlag(country), make("span", "country-card-name", country.name));
+      if (country.isBonus) summary.append(make("span", "country-bonus-tag", "Bonus"));
       if (readCountries.has(country.name)) summary.append(make("span", "country-read-mark", "✓ Read"));
       else summary.append(make("span", "country-chevron", "＋"));
       details.append(summary);
@@ -473,6 +480,7 @@
     const flag = makeFlag(country, "large");
     const headline = make("div", "country-page-title");
     headline.append(make("p", "eyebrow", `${displayContinent(country.continent)} · ${country.subregion || "Reading challenge"}`), make("h1", "", country.name));
+    if (country.isBonus) headline.append(make("span", "country-bonus-tag country-page-bonus", "Bonus · advanced option"));
     if (country.languages) headline.append(make("p", "dialog-meta", `Languages: ${country.languages}`));
     hero.append(flag, headline);
 
@@ -563,9 +571,15 @@
     const exact = countryForName(name);
     if (exact) return exact;
     const mapAliases = {
+      "antarctica": "Antarctic Treaty Antarctica",
       "dem rep korea": "Republic of Korea [South Korea]",
       "democratic republic of the congo": "Democratic Republic of the Congo [DR Congo]",
-      "republic of korea": "Republic of Korea [South Korea]"
+      "republic of korea": "Republic of Korea [South Korea]",
+      "macao": "China, Macao Special Administrative Region",
+      "hong kong": "China, Hong Kong Special Administrative Region",
+      "w sahara": "Western Sahara (disputed)[note 3]",
+      "western sahara": "Western Sahara (disputed)[note 3]",
+      "u s minor outlying is": "United States Minor Outlying Islands"
     };
     return countryForName(mapAliases[normalize(name)] || aliases[normalize(name)]);
   }
@@ -656,7 +670,7 @@
         const bounds = projectedPath.bounds(feature);
         const boxWidth = bounds[1][0] - bounds[0][0];
         const boxHeight = bounds[1][1] - bounds[0][1];
-        return Math.max(boxWidth, boxHeight) < 9 || boxWidth * boxHeight < 42;
+        return Math.max(boxWidth, boxHeight) < 12 || boxWidth * boxHeight < 100;
       });
       mapMarkers = layer.selectAll("circle.map-marker")
         .data(smallCountries.filter(feature => matchMapCountry(feature.properties.name)))
@@ -771,7 +785,15 @@
 
   function loadIndexes() {
     countryByName = new Map();
-    countries.forEach(country => countryByName.set(normalize(country.name), country));
+    countries.forEach(country => {
+      countryByName.set(normalize(country.name), country);
+      const baseName = country.name.replace(/\s*(?:\[[^\]]+\]|\([^)]*\))/g, "");
+      const variants = [baseName, ...(country.name.match(/\(([^)]+)\)|\[([^\]]+)\]/g) || []).map(value => value.replace(/^[[(]|[\])]+$/g, ""))];
+      variants.forEach(variant => {
+        const key = normalize(variant);
+        if (key && !countryByName.has(key)) countryByName.set(key, country);
+      });
+    });
     Object.entries(aliases).forEach(([alias, target]) => {
       const country = countries.find(item => normalize(item.name) === normalize(target));
       if (country) countryByName.set(normalize(alias), country);
