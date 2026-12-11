@@ -1,0 +1,203 @@
+#!/usr/bin/env ruby
+
+require "csv"
+require "fileutils"
+require "json"
+require "pathname"
+require "uri"
+
+ROOT = File.expand_path("..", __dir__)
+DATABASE = File.join(ROOT, "Books and countries database")
+CSV_PATH = File.join(ROOT, "Books and countries database 22884b581f708076918eff8e101fb7dd.csv")
+BOOK_CSV_PATH = File.join(ROOT, "Books 22984b581f70802babaee84e6604eb9d.csv")
+ISO_CODES_PATH = "/usr/share/iso-codes/json/iso_3166-1.json"
+OUTPUT_PATH = File.join(ROOT, "data", "countries.json")
+
+def normalize(value)
+  value.to_s
+       .unicode_normalize(:nfkd)
+       .gsub(/\p{Mn}/, "")
+       .downcase
+       .gsub(/[^a-z0-9]+/, " ")
+       .strip
+end
+
+def country_page_index
+  Dir.glob(File.join(DATABASE, "*.md")).each_with_object({}) do |path, pages|
+    content = File.read(path, encoding: "utf-8")
+    title = content[/\A#\s+(.+)$/, 1]
+    next unless title
+
+    pages[normalize(title)] = [path, content]
+    filename_title = File.basename(path).sub(/\s+[0-9a-f]{24,}\.md\z/i, "")
+    pages[normalize(filename_title)] ||= [path, content]
+  end
+end
+
+def details_for(country, pages)
+  names = [country]
+  names << country.sub(/\s*\[[^\]]+\]\s*\z/, "")
+  names << country.sub(/\s*\([^)]*\)\s*\z/, "")
+  match = names.lazy.map { |name| pages[normalize(name)] }.find(&:itself)
+  return {} unless match
+
+  path, content = match
+  metadata = content.lines.take_while { |line| line.strip != "---" }
+                    .each_with_object({}) do |line, facts|
+    key, value = line.match(/\A([^:]+):\s*(.*)\z/)&.captures
+    next unless key && value && !%w[Book options Chosen book].include?(key)
+
+    facts[key.strip] = value.strip unless value.strip.empty?
+  end
+  content.scan(/\*\*([^*]+)\*\*\s*:?\s*([^\n]*)/).each do |key, value|
+    clean_key = key.sub(/\A-\s*/, "").sub(/:\s*\z/, "").strip
+    clean_value = value.sub(/\A:\s*/, "").strip
+    metadata[clean_key] = clean_value unless clean_value.empty?
+  end
+  wiki = content.split(/^---\s*$/, 2)[1].to_s
+               .lines
+               .map(&:strip)
+               .reject { |line| line.empty? || line.start_with?("#", "!", "-", "|") }
+               .first(3)
+               .join(" ")
+               .gsub(/\*\*([^*]+)\*\*/, "\\1")
+               .gsub(/\*([^*]+)\*/, "\\1")
+               .gsub(/\s+/, " ")
+  wiki = wiki.split(/\s+/).take(105).join(" ")
+  wiki += "…" if wiki.length < content.length && wiki.length > 0
+
+  {
+    "facts" => metadata,
+    "wiki" => wiki,
+    "source" => Pathname.new(path).relative_path_from(Pathname.new(ROOT)).to_s
+  }
+end
+
+def country_aliases(country)
+  [country, country.sub(/\s*\[[^\]]+\]\s*\z/, ""), country.sub(/\s*\([^)]*\)\s*\z/, "")]
+    .concat(country.scan(/\(([^)]+)\)|\[([^\]]+)\]/).flatten.compact)
+    .map { |name| normalize(name) }
+end
+
+def flag_code_for(country, iso_names)
+  aliases = {
+    "democratic republic of the congo dr congo" => "CD",
+    "eswatini swaziland" => "SZ",
+    "the gambia" => "GM",
+    "holy see vatican city" => "VA",
+    "iran islamic republic of" => "IR",
+    "republic of korea south korea" => "KR",
+    "lao people s democratic republic laos" => "LA",
+    "micronesia federated states of" => "FM",
+    "moldova republic of" => "MD",
+    "north korea" => "KP",
+    "palestine state of" => "PS",
+    "russian federation" => "RU",
+    "state of palestine" => "PS",
+    "syria syrian arab republic" => "SY",
+    "taiwan" => "TW",
+    "tanzania united republic of" => "TZ",
+    "united states of america" => "US",
+    "venezuela bolivarian republic of" => "VE",
+    "viet nam" => "VN"
+  }
+  key = normalize(country)
+  return aliases[key] if aliases.key?(key)
+
+  country_aliases(country).each do |candidate|
+    return iso_names[candidate] if iso_names.key?(candidate)
+  end
+  nil
+end
+
+def author_parts(value)
+  authors = value.to_s.strip
+  return [] if authors.empty?
+
+  urls = authors.scan(%r{https?://[^\s,]+})
+  author_text = authors.gsub(%r{https?://[^\s,]+}, "")
+                       .gsub(/\(\s*\)/, "")
+                       .gsub(/\s{2,}/, " ")
+                       .gsub(/[ ,]+\z/, "")
+                       .strip
+  if urls.any? && author_text.empty?
+    return urls.map do |url|
+      slug = URI.parse(url).path.split("/").reject(&:empty?).last.to_s
+      name = slug.tr("_", " ")
+      { "name" => name.empty? ? "Author details" : name, "url" => url }
+    end
+  end
+
+  [{ "name" => authors, "url" => urls.first }]
+end
+
+unless File.file?(CSV_PATH)
+  abort "Could not find the challenge CSV: #{CSV_PATH}"
+end
+abort "Could not find the book catalog CSV: #{BOOK_CSV_PATH}" unless File.file?(BOOK_CSV_PATH)
+
+pages = country_page_index
+countries = CSV.read(CSV_PATH, headers: true, encoding: "bom|utf-8")
+                .filter_map do |row|
+  name = row["Country"].to_s.strip
+  next if name.empty?
+
+  {
+    "name" => name,
+    "number" => row["Number"].to_s.strip,
+    "continent" => row["Continent"].to_s.strip,
+    "subregion" => row["Geographical subregions"].to_s.strip,
+    "languages" => row["Language spoken"].to_s.strip,
+    "bookOptions" => row["Book options"].to_s.strip,
+    "chosenBook" => row["Chosen book"].to_s.strip,
+    "annaRead" => row["Anna"].to_s.strip,
+    "lenaRead" => row["Lena"].to_s.strip
+  }.merge(details_for(name, pages))
+end
+
+iso_names = if File.file?(ISO_CODES_PATH)
+              JSON.parse(File.read(ISO_CODES_PATH)).fetch("3166-1").each_with_object({}) do |entry, names|
+[entry["name"], entry["official_name"], entry["common_name"]].compact.each do |name|
+  names[normalize(name)] = entry["alpha_2"]
+end
+              end
+            else
+              {}
+            end
+countries.each { |country| country["flagCode"] = flag_code_for(country["name"], iso_names) }
+
+country_names = countries.each_with_object({}) do |country, names|
+  country_aliases(country["name"]).each { |name| names[name] = country }
+end
+books = CSV.read(BOOK_CSV_PATH, headers: true, encoding: "bom|utf-8")
+            .filter_map.with_index do |row, index|
+  title = row["Name"].to_s.strip
+  next if title.empty?
+
+  relations = row["Books and contries database 1"].to_s
+  related_names = relations.scan(/([^,]+?)\s*\(https?:\/\/[^)]+\)/).flatten.map(&:strip)
+  linked_countries = related_names.filter_map do |name|
+    country_aliases(name).lazy.map { |alias_name| country_names[alias_name] }.find(&:itself)
+  end.uniq
+  author_list = author_parts(row["Author"])
+  record = {
+    "id" => "book-#{index + 1}",
+    "title" => title,
+    "authors" => author_list,
+    "countries" => linked_countries.map { |country| country["name"] },
+    "genre" => row["Genre"].to_s.strip,
+    "language" => row["Language written"].to_s.strip,
+    "format" => row["Media type"].to_s.strip,
+    "pages" => row["Pages"].to_s.strip,
+    "publicationDate" => row["Publication date"].to_s.strip,
+    "publisher" => row["Publisher"].to_s.strip
+  }
+  linked_countries.each { |country| (country["books"] ||= []) << record["id"] }
+  record
+end
+
+FileUtils.mkdir_p(File.dirname(OUTPUT_PATH)) unless Dir.exist?(File.dirname(OUTPUT_PATH))
+output = { "countries" => countries, "books" => books }
+File.write(OUTPUT_PATH, JSON.pretty_generate(output) + "\n", mode: "w:UTF-8")
+wiki_count = countries.count { |country| !country.fetch("wiki", "").empty? }
+puts "Built #{countries.length} country records, #{books.length} catalog books (#{wiki_count} with wiki excerpts) at #{OUTPUT_PATH}"

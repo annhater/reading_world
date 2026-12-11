@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7ef">
+  <title>Reader notes — Reading Around the World</title><link rel="icon" type="image/svg+xml" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="reviews">
+  <header class="site-header"><a class="brand" href="index.html" aria-label="Reading Around the World home"><span class="brand-logo" aria-hidden="true"><img src="assets/icons/brand-mark.png" alt=""></span><span class="brand-name">Reading<br>the world</span></a><nav class="main-nav" aria-label="Main navigation"><a href="explore.html">Explore</a><a href="books.html">Bookshelf</a><a href="reading-list.html">Want to read <span class="nav-count" data-wishlist-count>0</span></a><a href="reviews.html" aria-current="page">Reader notes</a></nav></header>
+  <main>
+    <section class="page-hero"><p class="eyebrow"><span class="eyebrow-dot"></span>04 / Pass the story on</p><h1>Reader <em>notes.</em></h1><p>Finished a book for the challenge? Leave a little note about what stayed with you after the last page.</p></section>
+    <section class="section review-page-section">
+      <div class="review-page-layout">
+        <form id="review-form" class="review-form light-review-form">
+          <div class="form-heading"><span class="mini-label">PIN A NEW NOTE</span><h2>Share a few words.</h2></div>
+          <div class="form-row">
+            <label>Your name <input name="name" type="text" maxlength="40" placeholder="A name or nickname" required></label>
+            <label>Country <select name="country" id="review-country" required><option value="">Choose a country</option></select></label>
+          </div>
+          <label>Book title <input name="book" type="text" maxlength="120" placeholder="What did you read?" required></label>
+          <div class="rating-label"><span>Your rating</span><div class="star-picker" role="radiogroup" aria-label="Rating">
+            <button type="button" class="rating-star" data-rating="1" aria-label="1 star" aria-checked="false" role="radio">★</button><button type="button" class="rating-star" data-rating="2" aria-label="2 stars" aria-checked="false" role="radio">★</button><button type="button" class="rating-star" data-rating="3" aria-label="3 stars" aria-checked="false" role="radio">★</button><button type="button" class="rating-star" data-rating="4" aria-label="4 stars" aria-checked="false" role="radio">★</button><button type="button" class="rating-star" data-rating="5" aria-label="5 stars" aria-checked="false" role="radio">★</button>
+          </div></div>
+          <label>Your note <textarea name="note" rows="5" maxlength="700" placeholder="What stayed with you after the last page?" required></textarea></label>
+          <button type="submit" class="button button-dark form-submit">Pin my note <span aria-hidden="true">↗</span></button><p class="form-hint">Stored locally in this browser.</p><p id="form-message" class="form-message" role="status"></p>
+        </form>
+        <div class="notes-board light-notes-board"><div class="notes-heading"><div><span class="mini-label">FROM THIS BROWSER</span><h3>Reader notes <span id="review-count" class="count-pill">0</span></h3></div><span class="board-pin" aria-hidden="true">✳</span></div><div id="review-list" class="review-list" aria-live="polite"></div><p id="reviews-empty" class="empty-state">Your first reader’s note will find a home here.</p></div>
+      </div>
+      <p class="privacy-note review-privacy"><span aria-hidden="true">◉</span> Notes are saved in this browser only. They are not shared with other visitors.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html" aria-label="Reading Around the World home"><span class="brand-logo" aria-hidden="true"><img src="assets/icons/brand-mark.png" alt=""></span><span class="brand-name">Reading<br>the world</span></a><p>Created by Perova Anna, Chill Book Club host.</p><a href="index.html" class="back-top">Back home ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>

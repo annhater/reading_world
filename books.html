@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7ef">
+  <title>Bookshelf — Reading Around the World</title><link rel="icon" type="image/svg+xml" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="books">
+  <header class="site-header"><a class="brand" href="index.html" aria-label="Reading Around the World home"><span class="brand-logo" aria-hidden="true"><img src="assets/icons/brand-mark.png" alt=""></span><span class="brand-name">Reading<br>the world</span></a><nav class="main-nav" aria-label="Main navigation"><a href="explore.html">Explore</a><a href="books.html" aria-current="page">Bookshelf</a><a href="reading-list.html">Want to read <span class="nav-count" data-wishlist-count>0</span></a><a href="reviews.html">Reader notes</a></nav></header>
+  <main>
+    <section class="page-hero"><p class="eyebrow"><span class="eyebrow-dot"></span>02 / Find your next read</p><h1>The bookshelf.</h1><p>Titles and authors from the book catalog. Browse the shelf or switch to a database table — every title is a suggestion, not an assignment.</p></section>
+    <section class="section books-section page-section">
+      <div class="book-controls">
+        <label class="search-field"><span aria-hidden="true">⌕</span><input id="book-search" type="search" placeholder="Search a title, author, or country…" autocomplete="off"></label>
+        <label class="select-wrap"><span class="sr-only">Filter books by continent</span><select id="book-continent"><option value="">All continents</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Sort books</span><select id="book-sort"><option value="title">Title A–Z</option><option value="country">Country A–Z</option><option value="author">Author A–Z</option></select></label>
+        <div class="view-switch" role="group" aria-label="Choose bookshelf view"><button type="button" class="view-button active" id="view-gallery" aria-pressed="true">▦ Gallery</button><button type="button" class="view-button" id="view-table" aria-pressed="false">☷ Table</button></div>
+      </div>
+      <p class="results-line"><span id="book-count">—</span> titles in the catalog</p>
+      <div id="book-grid" class="catalog-grid" aria-live="polite"></div>
+      <div id="book-table-wrap" class="table-wrap" hidden><table class="book-table"><thead><tr><th>Title</th><th>Author</th><th>Country</th><th>Genre</th><th>Format</th><th>Language</th><th>Pages</th><th>Publication date</th><th>Publisher</th><th></th></tr></thead><tbody id="book-table-body"></tbody></table></div>
+      <p id="books-empty" class="empty-state" hidden>No catalog titles match these filters.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html" aria-label="Reading Around the World home"><span class="brand-logo" aria-hidden="true"><img src="assets/icons/brand-mark.png" alt=""></span><span class="brand-name">Reading<br>the world</span></a><p>Created by Perova Anna, Chill Book Club host.</p><a href="index.html" class="back-top">Back home ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
