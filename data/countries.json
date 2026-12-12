@@ -4742,6 +4742,8 @@
         "Madagascar"
       ],
       "genre": "",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "",
       "format": "Comic book/BD",
       "pages": "",
@@ -4753,7 +4755,7 @@
       "title": "Indigenous Literatures from Micronesia",
       "authors": [
         {
-          "name": "Indigenous people (Edited by https://poets.org/poet/evelyn-flores and https://en.wikipedia.org/wiki/Emelihter_Kihleng?wprov=sfla1)",
+          "name": "Indigenous people (Edited by and",
           "url": "https://poets.org/poet/evelyn-flores"
         }
       ],
@@ -4766,6 +4768,8 @@
         "Marshall Islands"
       ],
       "genre": "Chants, Essays, Play, Poetry, Short stories",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Anthology",
       "pages": "384",
@@ -4785,6 +4789,8 @@
         "Afghanistan (Islamic Republic of Afghanistan)"
       ],
       "genre": "Historical fiction, War literature",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Book",
       "pages": "432",
@@ -4804,6 +4810,8 @@
 
       ],
       "genre": "Autobiography",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Book",
       "pages": "538",
@@ -4823,6 +4831,8 @@
         "Norway"
       ],
       "genre": "",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "",
       "format": "",
       "pages": "",
@@ -4842,6 +4852,8 @@
         "Nigeria"
       ],
       "genre": "",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "",
       "format": "",
       "pages": "",
@@ -4861,6 +4873,8 @@
         "Republic of Korea [South Korea]"
       ],
       "genre": "",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "",
       "format": "",
       "pages": "",
@@ -4880,6 +4894,8 @@
         "Russian Federation"
       ],
       "genre": "Art albums, Folk arts and crafts, Regional history",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Russian",
       "format": "Book",
       "pages": "132",
@@ -4899,6 +4915,8 @@
         "Ghana"
       ],
       "genre": "Historical fiction, Novel, Saga",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Book",
       "pages": "320",
@@ -4918,6 +4936,8 @@
         "Philippines"
       ],
       "genre": "Bildungsroman, Coming of age, Fiction, Literary fiction, Phychological fiction, Saga",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Book",
       "pages": "320",
@@ -4929,7 +4949,7 @@
       "title": "The Exception",
       "authors": [
         {
-          "name": "https://www.goodreads.com/author/show/163050.Christian_Jungersen, https://www.goodreads.com/author/show/327968.Anna_Paterson, https://www.goodreads.com/author/show/718753.Ulrich_Sonnenberg",
+          "name": ", , ",
           "url": "https://www.goodreads.com/author/show/163050.Christian_Jungersen"
         }
       ],
@@ -4937,6 +4957,8 @@
         "Denmark"
       ],
       "genre": "Fiction, Mystery, Thriller",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Danish",
       "format": "Book",
       "pages": "512",
@@ -4956,6 +4978,8 @@
         "Guyana"
       ],
       "genre": "Coming of age, Fiction, Travel",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Book",
       "pages": "176",
@@ -4975,6 +4999,8 @@
         "Japan"
       ],
       "genre": "Cozy mystery, Fiction, Mystery, Urban fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Japanese",
       "format": "Book series",
       "pages": "672",
@@ -4994,6 +5020,8 @@
         "Tunisia"
       ],
       "genre": "Historical fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English, French",
       "format": "Book",
       "pages": "174",
@@ -5013,6 +5041,8 @@
         "Rwanda"
       ],
       "genre": "Coming of age, Fiction, Historical fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "French",
       "format": "Book",
       "pages": "240",
@@ -5032,6 +5062,8 @@
         "Argentina"
       ],
       "genre": "Horror, Literary fiction, Short stories",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Spanish",
       "format": "Book",
       "pages": "208",
@@ -5051,6 +5083,8 @@
         "Netherlands"
       ],
       "genre": "Historical fiction, Literary fiction, Romance",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Dutch",
       "format": "Book",
       "pages": "272",
@@ -5070,6 +5104,8 @@
         "Sweden"
       ],
       "genre": "Coming of age, Fiction, Mystery",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Swedish",
       "format": "Book",
       "pages": "400",
@@ -5089,6 +5125,8 @@
         "Ireland"
       ],
       "genre": "Historical fiction, Literary fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Book",
       "pages": "118",
@@ -5108,6 +5146,8 @@
         "Georgia"
       ],
       "genre": "Family Saga, Fiction, Historical fiction, Saga",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "German",
       "format": "Book",
       "pages": "944",
@@ -5127,6 +5167,8 @@
         "Italy"
       ],
       "genre": "Fiction, Historical fiction, Saga",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Italian",
       "format": "Book series",
       "pages": "331",
@@ -5146,6 +5188,8 @@
         "Belgium"
       ],
       "genre": "Dystopia, Fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "French",
       "format": "Book",
       "pages": "208",
@@ -5165,6 +5209,8 @@
         "Canada"
       ],
       "genre": "Romance",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Book series",
       "pages": "372",
@@ -5184,6 +5230,8 @@
         "Egypt"
       ],
       "genre": "Comic book, Fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Arabic",
       "format": "Comic book/BD",
       "pages": "528",
@@ -5203,6 +5251,8 @@
         "India"
       ],
       "genre": "Fiction, Historical fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Book",
       "pages": "321",
@@ -5222,6 +5272,8 @@
         "Mexico"
       ],
       "genre": "Literary fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Spanish",
       "format": "Book",
       "pages": "224",
@@ -5241,6 +5293,8 @@
         "United States of America"
       ],
       "genre": "Science Fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "English",
       "format": "Book",
       "pages": "476",
@@ -5260,6 +5314,8 @@
         "Poland"
       ],
       "genre": "Fiction, Mystery",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "Polish",
       "format": "Book",
       "pages": "270",
@@ -5279,6 +5335,8 @@
         "France [French Republic]"
       ],
       "genre": "Classics, Fiction, Historical fiction",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "French",
       "format": "Book",
       "pages": "1276",
@@ -5295,6 +5353,8 @@
 
       ],
       "genre": "",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "",
       "format": "",
       "pages": "",
@@ -5311,6 +5371,8 @@
         "Peru"
       ],
       "genre": "",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "",
       "format": "",
       "pages": "",
@@ -5327,6 +5389,8 @@
         "Ireland"
       ],
       "genre": "",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "",
       "format": "",
       "pages": "",
@@ -5343,6 +5407,8 @@
         "Montenegro"
       ],
       "genre": "",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "",
       "format": "",
       "pages": "",
@@ -5359,6 +5425,8 @@
         "South Africa"
       ],
       "genre": "",
+      "description": "",
+      "firstPublishedYear": "",
       "language": "",
       "format": "",
       "pages": "",

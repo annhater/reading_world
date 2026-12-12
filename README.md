@@ -1,6 +1,6 @@
 # Reading Around the World
 
-A lightweight, multi-page site for the reading challenge. It uses the country challenge CSV, the `Bonus countries … .csv` list, the `Books … .csv` catalog, and country Markdown files in `Books and countries database/`.
+A lightweight, multi-page site for the reading challenge. It uses the country challenge CSV, the `Bonus countries … .csv` list, the editable [`data/books.csv`](./data/books.csv) catalog, and country Markdown files in `Books and countries database/`.
 
 ## Build the country data
 
@@ -9,6 +9,8 @@ After changing any source CSV or country notes, regenerate the JSON data used by
 ```sh
 ruby scripts/build-data.rb
 ```
+
+To add or update books in bulk, edit `data/books.csv` in a spreadsheet or text editor, then run the build command above. Each row is one book; the bookshelf, country pages, and reading list will use the regenerated catalog. Keep the header row unchanged. `Title` is required; leave unknown metadata cells blank. Separate multiple authors and countries with semicolons. Country names should match the country challenge list. `Description` and `First published year` are optional.
 
 ## Run locally
 

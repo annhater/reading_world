@@ -416,6 +416,7 @@ h1, h2, h3, blockquote { font-family: "Playfair Display", Georgia, serif; font-w
 .book-country-label { display: block; color: var(--green-deep); font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .catalog-card-details h3, .wishlist-card h3 { margin: 7px 0 4px; font-size: 17px; line-height: 1.27; }
 .catalog-card-details > .book-author, .wishlist-card > .book-author { margin-bottom: 7px; }
+.catalog-description { margin: 8px 0; color: var(--ink-soft); font-size: 9px; line-height: 1.65; }
 .book-metadata { margin: 7px 0; color: #78877e; font-size: 8px; line-height: 1.6; }
 .catalog-metadata { margin: 10px 0 4px; display: grid; grid-template-columns: auto 1fr; gap: 5px 9px; font-size: 8px; line-height: 1.45; }
 .catalog-metadata dt { color: #829087; }
@@ -430,6 +431,7 @@ h1, h2, h3, blockquote { font-family: "Playfair Display", Georgia, serif; font-w
 .book-table th, .book-table td { min-width: 90px; padding: 12px 10px; border-bottom: 1px solid #e9eee7; color: var(--ink-soft); font-size: 9px; vertical-align: middle; }
 .book-table th { color: var(--ink); background: #eff3ea; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
 .book-table td:first-child { min-width: 200px; color: var(--ink); font-family: "Playfair Display", serif; font-size: 12px; }
+.book-table td.book-description-cell { min-width: 240px; max-width: 360px; line-height: 1.55; }
 .book-table td .book-author { font-size: 9px; }
 .book-table td > a { color: var(--blue); }
 .book-table .save-book { font-size: 8px; }

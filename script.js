@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const DATA_URL = "data/countries.json?v=bonus-4";
+  const DATA_URL = "data/countries.json?v=books-1";
   const READ_KEY = "reading-world:read-countries";
   const WISHLIST_KEY = "reading-world:wishlist";
   const REVIEW_KEY = "reading-world:reader-notes";
@@ -317,7 +317,7 @@
       const bookCountries = book.countries.map(countryForName).filter(Boolean);
       const countryText = bookCountries.map(country => `${country.name} ${country.continent} ${country.subregion}`).join(" ");
       const authorText = book.authors.map(author => author.name).join(" ");
-      const matchesSearch = !query || normalize(`${book.title} ${authorText} ${countryText} ${book.genre} ${book.publisher}`).includes(query);
+      const matchesSearch = !query || normalize(`${book.title} ${authorText} ${countryText} ${book.genre} ${book.description} ${book.firstPublishedYear} ${book.language} ${book.publisher}`).includes(query);
       const matchesContinent = !continent || bookCountries.some(country => displayContinent(country.continent) === continent);
       return matchesSearch && matchesContinent;
     });
@@ -343,12 +343,14 @@
       details.append(title, authorMarkup(book.authors));
       const metadata = [
         ["Genre", book.genre],
+        ["First published", book.firstPublishedYear],
         ["Format", book.format],
         ["Language", book.language],
         ["Pages", book.pages],
         ["Published", book.publicationDate],
         ["Publisher", book.publisher]
       ].filter(([, value]) => value);
+      if (book.description) details.append(make("p", "catalog-description", book.description));
       if (metadata.length) {
         const metadataList = make("dl", "catalog-metadata");
         metadata.forEach(([label, value]) => {
@@ -372,7 +374,9 @@
       const countryLinksInTable = makeBookLinks(book);
       if (countryLinksInTable) countryCell.append(countryLinksInTable);
       else countryCell.textContent = "—";
+      const descriptionCell = make("td", "book-description-cell", book.description || "—");
       const genreCell = make("td", "", book.genre || "—");
+      const firstPublishedCell = make("td", "", book.firstPublishedYear || "—");
       const formatCell = make("td", "", book.format || "—");
       const languageCell = make("td", "", book.language || "—");
       const pagesCell = make("td", "", book.pages || "—");
@@ -380,7 +384,7 @@
       const publisherCell = make("td", "", book.publisher || "—");
       const actionCell = document.createElement("td");
       actionCell.append(makeSaveButton(book));
-      row.append(titleCell, authorCell, countryCell, genreCell, formatCell, languageCell, pagesCell, dateCell, publisherCell, actionCell);
+      row.append(titleCell, authorCell, countryCell, descriptionCell, genreCell, firstPublishedCell, formatCell, languageCell, pagesCell, dateCell, publisherCell, actionCell);
       table.append(row);
     });
   }
@@ -398,12 +402,14 @@
       card.append(make("h3", "", book.title), authorMarkup(book.authors));
       const metadata = [
         ["Genre", book.genre],
+        ["First published", book.firstPublishedYear],
         ["Format", book.format],
         ["Language", book.language],
         ["Pages", book.pages],
         ["Published", book.publicationDate],
         ["Publisher", book.publisher]
       ].filter(([, value]) => value);
+      if (book.description) card.append(make("p", "catalog-description", book.description));
       if (metadata.length) {
         const metadataList = make("dl", "catalog-metadata");
         metadata.forEach(([label, value]) => metadataList.append(make("dt", "", label), make("dd", "", value)));

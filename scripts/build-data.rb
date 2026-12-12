@@ -9,7 +9,7 @@ require "uri"
 ROOT = File.expand_path("..", __dir__)
 DATABASE = File.join(ROOT, "Books and countries database")
 CSV_PATH = File.join(ROOT, "Books and countries database 22884b581f708076918eff8e101fb7dd.csv")
-BOOK_CSV_PATH = File.join(ROOT, "Books 22984b581f70802babaee84e6604eb9d.csv")
+BOOK_CSV_PATH = File.join(ROOT, "data", "books.csv")
 BONUS_CSV_PATH = File.join(ROOT, "Bonus countries 22884b581f708006a7ffdb889da0bbd2.csv")
 ISO_CODES_PATH = "/usr/share/iso-codes/json/iso_3166-1.json"
 OUTPUT_PATH = File.join(ROOT, "data", "countries.json")
@@ -118,31 +118,39 @@ def flag_code_for(country, iso_names)
 end
 
 def author_parts(value)
-  authors = value.to_s.strip
-  return [] if authors.empty?
+  value.to_s.split(/\s*;\s*/).filter_map do |author|
+    next if author.empty?
 
-  urls = authors.scan(%r{https?://[^\s,]+})
-  author_text = authors.gsub(%r{https?://[^\s,]+}, "")
-                       .gsub(/\(\s*\)/, "")
-                       .gsub(/\s{2,}/, " ")
-                       .gsub(/[ ,]+\z/, "")
-                       .strip
-  if urls.any? && author_text.empty?
-    return urls.map do |url|
-      slug = URI.parse(url).path.split("/").reject(&:empty?).last.to_s
-      name = slug.tr("_", " ")
-      { "name" => name.empty? ? "Author details" : name, "url" => url }
+    urls = author.scan(%r{https?://[^\s,]+})
+    author_text = author.gsub(%r{https?://[^\s,]+}, "")
+                        .gsub(/\(\s*\)/, "")
+                        .gsub(/\s{2,}/, " ")
+                        .gsub(/[ ,]+\z/, "")
+                        .strip
+    if urls.any? && author_text.empty?
+      urls.map do |url|
+        slug = URI.parse(url).path.split("/").reject(&:empty?).last.to_s
+        name = slug.tr("_", " ")
+        { "name" => name.empty? ? "Author details" : name, "url" => url }
+      end
+    else
+      [{ "name" => author_text.empty? ? author : author_text, "url" => urls.first }]
     end
-  end
-
-  [{ "name" => authors, "url" => urls.first }]
+  end.flatten
 end
 
 unless File.file?(CSV_PATH)
   abort "Could not find the challenge CSV: #{CSV_PATH}"
 end
-abort "Could not find the book catalog CSV: #{BOOK_CSV_PATH}" unless File.file?(BOOK_CSV_PATH)
+abort "Could not find the editable book catalog CSV: #{BOOK_CSV_PATH}" unless File.file?(BOOK_CSV_PATH)
 abort "Could not find the bonus country CSV: #{BONUS_CSV_PATH}" unless File.file?(BONUS_CSV_PATH)
+
+book_headers = CSV.read(BOOK_CSV_PATH, headers: true, encoding: "bom|utf-8").headers
+required_book_headers = ["Title", "Authors", "Countries", "Genre", "Description",
+                         "First published year", "Language", "Format", "Pages",
+                         "Publication date", "Publisher"]
+missing_book_headers = required_book_headers - book_headers
+abort "The book catalog is missing required columns: #{missing_book_headers.join(", ")}" unless missing_book_headers.empty?
 
 pages = country_page_index
 countries = CSV.read(CSV_PATH, headers: true, encoding: "bom|utf-8")
@@ -207,23 +215,24 @@ country_names = countries.each_with_object({}) do |country, names|
 end
 books = CSV.read(BOOK_CSV_PATH, headers: true, encoding: "bom|utf-8")
             .filter_map.with_index do |row, index|
-  title = row["Name"].to_s.strip
+  title = row["Title"].to_s.strip
   next if title.empty?
 
-  relations = row["Books and contries database 1"].to_s
-  related_names = relations.scan(/([^,]+?)\s*\(https?:\/\/[^)]+\)/).flatten.map(&:strip)
+  related_names = row["Countries"].to_s.split(/\s*;\s*/).reject(&:empty?)
   linked_countries = related_names.filter_map do |name|
     country_aliases(name).lazy.map { |alias_name| country_names[alias_name] }.find(&:itself)
   end.uniq
-  author_list = author_parts(row["Author"])
+  author_list = author_parts(row["Authors"])
   record = {
     "id" => "book-#{index + 1}",
     "title" => title,
     "authors" => author_list,
     "countries" => linked_countries.map { |country| country["name"] },
     "genre" => row["Genre"].to_s.strip,
-    "language" => row["Language written"].to_s.strip,
-    "format" => row["Media type"].to_s.strip,
+    "description" => row["Description"].to_s.strip,
+    "firstPublishedYear" => row["First published year"].to_s.strip,
+    "language" => row["Language"].to_s.strip,
+    "format" => row["Format"].to_s.strip,
     "pages" => row["Pages"].to_s.strip,
     "publicationDate" => row["Publication date"].to_s.strip,
     "publisher" => row["Publisher"].to_s.strip
