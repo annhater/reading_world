@@ -45,7 +45,7 @@ button { color: inherit; }
 .eyebrow-dot { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: var(--orange); }
 h1, h2, h3 { font-family: "Aboreto", system-ui; font-weight: 400; }
 blockquote { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
-.hero h1 { margin: 24px 0 19px; font-size: clamp(48px, 6vw, 79px); line-height: .99; letter-spacing: -.055em; }
+.hero h1 { margin: 24px 0 19px; font-size: clamp(30px, 6vw, 60px); line-height: .99; letter-spacing: -.055em; }
 .hero h1 em, .review-intro h2 em { color: var(--green-deep); font-weight: 500; }
 .hero-intro { max-width: 455px; color: var(--ink-soft); font-size: 13px; line-height: 1.9; }
 .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 27px; }
