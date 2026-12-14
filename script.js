@@ -336,7 +336,7 @@
     filtered.forEach(book => {
       const card = make("article", "catalog-card");
       const cover = make("div", "book-cover");
-      cover.append(make("span", "cover-mark", "✳"), make("strong", "", book.title), authorMarkup(book.authors, "cover-author"));
+      cover.append(make("span", "cover-mark", "🕮"), make("strong", "", book.title), authorMarkup(book.authors, "cover-author"));
       const details = make("div", "catalog-card-details");
       details.append(make("span", "book-country-label", book.countries.length ? book.countries.join(" · ") : "Country not linked"));
       const title = make("h3", "", book.title);
@@ -810,7 +810,7 @@
       loading.remove();
     } catch (error) {
       console.error("Could not load the interactive world map.", error);
-      loading.replaceChildren(make("span", "loading-mark", "✳"), make("span", "", "The map could not load just now. Use the country flags below."));
+      loading.replaceChildren(make("span", "loading-mark", "★"), make("span", "", "The map could not load just now. Use the country flags below."));
     }
   }
 
