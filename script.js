@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const DATA_URL = "data/countries.json?v=books-1";
+  const DATA_URL = "data/countries.json?v=cover-1";
   const READ_KEY = "reading-world:read-countries";
   const WISHLIST_KEY = "reading-world:wishlist";
   const REVIEW_KEY = "reading-world:reader-notes";
@@ -51,6 +51,13 @@
     if (className) element.className = className;
     if (text !== undefined) element.textContent = text;
     return element;
+  }
+
+  function makeDescriptionDisclosure(description) {
+    if (!description) return null;
+    const disclosure = make("details", "catalog-description-disclosure");
+    disclosure.append(make("summary", "", "Book description"), make("p", "catalog-description", description));
+    return disclosure;
   }
 
   function showMessage(message) {
@@ -337,6 +344,15 @@
       const card = make("article", "catalog-card");
       const cover = make("div", "book-cover");
       cover.append(make("span", "cover-mark", "🕮"), make("strong", "", book.title), authorMarkup(book.authors, "cover-author"));
+      if (book.coverUrl) {
+        const coverImage = make("img", "book-cover-image");
+        coverImage.src = book.coverUrl;
+        coverImage.alt = `Cover of ${book.title}`;
+        coverImage.loading = "lazy";
+        coverImage.addEventListener("load", () => cover.classList.add("has-cover-image"), { once: true });
+        coverImage.addEventListener("error", () => coverImage.remove(), { once: true });
+        cover.append(coverImage);
+      }
       const details = make("div", "catalog-card-details");
       details.append(make("span", "book-country-label", book.countries.length ? book.countries.join(" · ") : "Country not linked"));
       const title = make("h3", "", book.title);
@@ -350,7 +366,8 @@
         ["Published", book.publicationDate],
         ["Publisher", book.publisher]
       ].filter(([, value]) => value);
-      if (book.description) details.append(make("p", "catalog-description", book.description));
+      const description = makeDescriptionDisclosure(book.description);
+      if (description) details.append(description);
       if (metadata.length) {
         const metadataList = make("dl", "catalog-metadata");
         metadata.forEach(([label, value]) => {
@@ -374,7 +391,10 @@
       const countryLinksInTable = makeBookLinks(book);
       if (countryLinksInTable) countryCell.append(countryLinksInTable);
       else countryCell.textContent = "—";
-      const descriptionCell = make("td", "book-description-cell", book.description || "—");
+      const descriptionCell = make("td", "book-description-cell");
+      const tableDescription = makeDescriptionDisclosure(book.description);
+      if (tableDescription) descriptionCell.append(tableDescription);
+      else descriptionCell.textContent = "—";
       const genreCell = make("td", "", book.genre || "—");
       const firstPublishedCell = make("td", "", book.firstPublishedYear || "—");
       const formatCell = make("td", "", book.format || "—");

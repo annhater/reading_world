@@ -148,7 +148,7 @@ abort "Could not find the bonus country CSV: #{BONUS_CSV_PATH}" unless File.file
 book_headers = CSV.read(BOOK_CSV_PATH, headers: true, encoding: "bom|utf-8").headers
 required_book_headers = ["Title", "Authors", "Countries", "Genre", "Description",
                          "First published year", "Language", "Format", "Pages",
-                         "Publication date", "Publisher"]
+                         "Publication date", "Publisher", "Cover URL"]
 missing_book_headers = required_book_headers - book_headers
 abort "The book catalog is missing required columns: #{missing_book_headers.join(", ")}" unless missing_book_headers.empty?
 
@@ -223,6 +223,17 @@ books = CSV.read(BOOK_CSV_PATH, headers: true, encoding: "bom|utf-8")
     country_aliases(name).lazy.map { |alias_name| country_names[alias_name] }.find(&:itself)
   end.uniq
   author_list = author_parts(row["Authors"])
+  cover_url = row["Cover URL"].to_s.strip
+  unless cover_url.empty?
+    begin
+      parsed_cover_url = URI.parse(cover_url)
+    rescue URI::InvalidURIError
+      abort "Invalid cover URL for #{title.inspect}: #{cover_url}"
+    end
+    unless %w[http https].include?(parsed_cover_url.scheme) && parsed_cover_url.host
+      abort "Cover URL for #{title.inspect} must be an absolute HTTP or HTTPS URL."
+    end
+  end
   record = {
     "id" => "book-#{index + 1}",
     "title" => title,
@@ -235,7 +246,8 @@ books = CSV.read(BOOK_CSV_PATH, headers: true, encoding: "bom|utf-8")
     "format" => row["Format"].to_s.strip,
     "pages" => row["Pages"].to_s.strip,
     "publicationDate" => row["Publication date"].to_s.strip,
-    "publisher" => row["Publisher"].to_s.strip
+    "publisher" => row["Publisher"].to_s.strip,
+    "coverUrl" => cover_url
   }
   linked_countries.each { |country| (country["books"] ||= []) << record["id"] }
   record

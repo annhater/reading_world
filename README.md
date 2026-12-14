@@ -10,7 +10,7 @@ After changing any source CSV or country notes, regenerate the JSON data used by
 ruby scripts/build-data.rb
 ```
 
-To add or update books in bulk, edit `data/books.csv` in a spreadsheet or text editor, then run the build command above. Each row is one book; the bookshelf, country pages, and reading list will use the regenerated catalog. Keep the header row unchanged. `Title` is required; leave unknown metadata cells blank. Separate multiple authors and countries with semicolons. Country names should match the country challenge list. `Description` and `First published year` are optional.
+To add or update books in bulk, edit `data/books.csv` in a spreadsheet or text editor, then run the build command above. Each row is one book; the bookshelf, country pages, and reading list will use the regenerated catalog. Keep the header row unchanged. `Title` is required; leave unknown metadata cells blank. Separate multiple authors and countries with semicolons. Country names should match the country challenge list. `Description`, `First published year`, and `Cover URL` are optional. A cover URL must be a direct HTTP(S) link to an image; books without one keep the generated title-and-author cover.
 
 ## Run locally
 

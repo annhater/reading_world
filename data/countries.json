@@ -5180,7 +5180,8 @@
       "format": "Comic book/BD",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-2",
@@ -5206,7 +5207,8 @@
       "format": "Anthology",
       "pages": "384",
       "publicationDate": "April 30, 2019",
-      "publisher": "University of Hawaii Press"
+      "publisher": "University of Hawaii Press",
+      "coverUrl": ""
     },
     {
       "id": "book-3",
@@ -5227,7 +5229,8 @@
       "format": "Book",
       "pages": "432",
       "publicationDate": "May 22, 2007",
-      "publisher": "Riverhead books"
+      "publisher": "Riverhead books",
+      "coverUrl": ""
     },
     {
       "id": "book-4",
@@ -5248,7 +5251,8 @@
       "format": "Book",
       "pages": "538",
       "publicationDate": "January 1, 1991",
-      "publisher": "Harper Collins"
+      "publisher": "Harper Collins",
+      "coverUrl": ""
     },
     {
       "id": "book-5",
@@ -5269,7 +5273,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-6",
@@ -5290,7 +5295,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-7",
@@ -5311,7 +5317,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-8",
@@ -5332,7 +5339,8 @@
       "format": "Book",
       "pages": "132",
       "publicationDate": "January 1, 2017",
-      "publisher": "Литера"
+      "publisher": "Литера",
+      "coverUrl": ""
     },
     {
       "id": "book-9",
@@ -5353,7 +5361,8 @@
       "format": "Book",
       "pages": "320",
       "publicationDate": "January 1, 2016",
-      "publisher": "Viking"
+      "publisher": "Viking",
+      "coverUrl": ""
     },
     {
       "id": "book-10",
@@ -5374,7 +5383,8 @@
       "format": "Book",
       "pages": "320",
       "publicationDate": "January 1, 1999",
-      "publisher": "Penguin Random House Publishing Group"
+      "publisher": "Penguin Random House Publishing Group",
+      "coverUrl": ""
     },
     {
       "id": "book-11",
@@ -5395,7 +5405,8 @@
       "format": "Book",
       "pages": "512",
       "publicationDate": "January 1, 2004",
-      "publisher": "Knopf Doubleday Publishing Group"
+      "publisher": "Knopf Doubleday Publishing Group",
+      "coverUrl": ""
     },
     {
       "id": "book-12",
@@ -5416,7 +5427,8 @@
       "format": "Book",
       "pages": "176",
       "publicationDate": "June 15, 2004",
-      "publisher": "Beacon Press"
+      "publisher": "Beacon Press",
+      "coverUrl": ""
     },
     {
       "id": "book-13",
@@ -5437,7 +5449,8 @@
       "format": "Book series",
       "pages": "672",
       "publicationDate": "October 1, 2023 → October 1, 2025",
-      "publisher": "Pan Macmillan"
+      "publisher": "Pan Macmillan",
+      "coverUrl": ""
     },
     {
       "id": "book-14",
@@ -5458,7 +5471,8 @@
       "format": "Book",
       "pages": "174",
       "publicationDate": "April 11, 2017",
-      "publisher": "Amazon Crossing"
+      "publisher": "Amazon Crossing",
+      "coverUrl": ""
     },
     {
       "id": "book-15",
@@ -5479,7 +5493,8 @@
       "format": "Book",
       "pages": "240",
       "publicationDate": "March 1, 2012",
-      "publisher": "Éditions Gallimard"
+      "publisher": "Éditions Gallimard",
+      "coverUrl": ""
     },
     {
       "id": "book-16",
@@ -5500,7 +5515,8 @@
       "format": "Book",
       "pages": "208",
       "publicationDate": "February 21, 2017",
-      "publisher": "Hogarth"
+      "publisher": "Hogarth",
+      "coverUrl": ""
     },
     {
       "id": "book-17",
@@ -5521,7 +5537,8 @@
       "format": "Book",
       "pages": "272",
       "publicationDate": "April 5, 2024",
-      "publisher": "Simon & Schuster"
+      "publisher": "Simon & Schuster",
+      "coverUrl": ""
     },
     {
       "id": "book-18",
@@ -5542,7 +5559,8 @@
       "format": "Book",
       "pages": "400",
       "publicationDate": "February 3, 2021",
-      "publisher": "Scribner"
+      "publisher": "Scribner",
+      "coverUrl": ""
     },
     {
       "id": "book-19",
@@ -5563,7 +5581,8 @@
       "format": "Book",
       "pages": "118",
       "publicationDate": "October 21, 2021",
-      "publisher": "Faber and Faber"
+      "publisher": "Faber and Faber",
+      "coverUrl": ""
     },
     {
       "id": "book-20",
@@ -5584,7 +5603,8 @@
       "format": "Book",
       "pages": "944",
       "publicationDate": "August 18, 2014",
-      "publisher": "Scribe UK"
+      "publisher": "Scribe UK",
+      "coverUrl": ""
     },
     {
       "id": "book-21",
@@ -5605,7 +5625,8 @@
       "format": "Book series",
       "pages": "331",
       "publicationDate": "October 19, 2011",
-      "publisher": "Penguin Random House Publishing Group"
+      "publisher": "Penguin Random House Publishing Group",
+      "coverUrl": ""
     },
     {
       "id": "book-22",
@@ -5626,7 +5647,8 @@
       "format": "Book",
       "pages": "208",
       "publicationDate": "January 1, 1995",
-      "publisher": "Avon Eos"
+      "publisher": "Avon Eos",
+      "coverUrl": ""
     },
     {
       "id": "book-23",
@@ -5647,7 +5669,8 @@
       "format": "Book series",
       "pages": "372",
       "publicationDate": "March 25, 2019",
-      "publisher": "Carina Press"
+      "publisher": "Carina Press",
+      "coverUrl": ""
     },
     {
       "id": "book-24",
@@ -5668,7 +5691,8 @@
       "format": "Comic book/BD",
       "pages": "528",
       "publicationDate": "October 1, 2022",
-      "publisher": "Granta Books"
+      "publisher": "Granta Books",
+      "coverUrl": ""
     },
     {
       "id": "book-25",
@@ -5689,7 +5713,8 @@
       "format": "Book",
       "pages": "321",
       "publicationDate": "April 1, 1997",
-      "publisher": "Random House"
+      "publisher": "Random House",
+      "coverUrl": ""
     },
     {
       "id": "book-26",
@@ -5710,7 +5735,8 @@
       "format": "Book",
       "pages": "224",
       "publicationDate": "September 1, 2020",
-      "publisher": "Bloomsbury Publishing"
+      "publisher": "Bloomsbury Publishing",
+      "coverUrl": ""
     },
     {
       "id": "book-27",
@@ -5731,7 +5757,8 @@
       "format": "Book",
       "pages": "476",
       "publicationDate": "May 4, 2021",
-      "publisher": "Ballantine Books"
+      "publisher": "Ballantine Books",
+      "coverUrl": ""
     },
     {
       "id": "book-28",
@@ -5752,7 +5779,8 @@
       "format": "Book",
       "pages": "270",
       "publicationDate": "November 25, 2009",
-      "publisher": "Fitzcarraldo Editions"
+      "publisher": "Fitzcarraldo Editions",
+      "coverUrl": ""
     },
     {
       "id": "book-29",
@@ -5773,7 +5801,8 @@
       "format": "Book",
       "pages": "1276",
       "publicationDate": "January 1, 1846",
-      "publisher": "Penguin Random House Publishing Group"
+      "publisher": "Penguin Random House Publishing Group",
+      "coverUrl": ""
     },
     {
       "id": "book-30",
@@ -5791,7 +5820,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-31",
@@ -5809,7 +5839,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-32",
@@ -5827,7 +5858,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-33",
@@ -5845,7 +5877,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-34",
@@ -5863,7 +5896,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-35",
@@ -5884,7 +5918,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-36",
@@ -5905,7 +5940,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-37",
@@ -5926,7 +5962,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-38",
@@ -5947,7 +5984,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-39",
@@ -5969,7 +6007,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-40",
@@ -5990,7 +6029,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-41",
@@ -6011,7 +6051,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-42",
@@ -6032,7 +6073,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-43",
@@ -6053,7 +6095,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-44",
@@ -6074,7 +6117,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-45",
@@ -6095,7 +6139,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-46",
@@ -6116,7 +6161,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-47",
@@ -6137,7 +6183,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-48",
@@ -6158,7 +6205,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-49",
@@ -6179,7 +6227,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-50",
@@ -6200,7 +6249,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-51",
@@ -6221,7 +6271,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-52",
@@ -6242,7 +6293,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-53",
@@ -6263,7 +6315,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-54",
@@ -6284,7 +6337,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-55",
@@ -6305,7 +6359,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-56",
@@ -6326,7 +6381,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-57",
@@ -6347,7 +6403,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-58",
@@ -6368,7 +6425,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-59",
@@ -6389,7 +6447,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-60",
@@ -6410,7 +6469,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-61",
@@ -6431,7 +6491,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-62",
@@ -6452,7 +6513,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-63",
@@ -6473,7 +6535,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-64",
@@ -6494,7 +6557,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-65",
@@ -6515,7 +6579,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-66",
@@ -6536,7 +6601,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-67",
@@ -6557,7 +6623,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-68",
@@ -6578,7 +6645,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-69",
@@ -6599,7 +6667,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-70",
@@ -6620,7 +6689,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-71",
@@ -6642,7 +6712,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-72",
@@ -6663,7 +6734,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-73",
@@ -6684,7 +6756,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-74",
@@ -6705,7 +6778,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-75",
@@ -6726,7 +6800,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-76",
@@ -6747,7 +6822,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-77",
@@ -6768,7 +6844,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-78",
@@ -6789,7 +6866,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-79",
@@ -6810,7 +6888,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-80",
@@ -6831,7 +6910,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-81",
@@ -6852,7 +6932,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-82",
@@ -6874,7 +6955,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-83",
@@ -6895,7 +6977,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-84",
@@ -6916,7 +6999,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-85",
@@ -6937,7 +7021,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-86",
@@ -6958,7 +7043,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-87",
@@ -6979,7 +7065,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-88",
@@ -7000,7 +7087,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-89",
@@ -7021,7 +7109,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-90",
@@ -7042,7 +7131,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-91",
@@ -7063,7 +7153,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-92",
@@ -7084,7 +7175,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-93",
@@ -7105,7 +7197,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-94",
@@ -7126,7 +7219,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-95",
@@ -7147,7 +7241,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-96",
@@ -7168,7 +7263,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-5z8iXqTvNJyeZtRr_wFutkrweMDoynxNc43fkYc1AQ&s=10"
     },
     {
       "id": "book-97",
@@ -7189,7 +7285,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-98",
@@ -7210,7 +7307,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-99",
@@ -7231,7 +7329,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-100",
@@ -7252,7 +7351,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-101",
@@ -7273,7 +7373,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-102",
@@ -7294,7 +7395,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-103",
@@ -7315,7 +7417,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-104",
@@ -7336,7 +7439,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-105",
@@ -7357,11 +7461,12 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-106",
-      "title": "A Bed for the King's Daughter (Emerging Voices from the Middle East)",
+      "title": "A Bed for the King's Daughter",
       "authors": [
         {
           "name": "Shahla Ujayli",
@@ -7378,7 +7483,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHJgmHUckDMRcm2ceKulHiOyPZ9gipIY0iWDcq5V37-A&s=10"
     },
     {
       "id": "book-107",
@@ -7399,7 +7505,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-108",
@@ -7420,7 +7527,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-109",
@@ -7441,7 +7549,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-110",
@@ -7462,7 +7571,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-111",
@@ -7484,7 +7594,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-112",
@@ -7505,7 +7616,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-113",
@@ -7526,7 +7638,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-114",
@@ -7547,7 +7660,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-115",
@@ -7568,7 +7682,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-116",
@@ -7589,7 +7704,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-117",
@@ -7610,7 +7726,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-118",
@@ -7631,7 +7748,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-119",
@@ -7652,7 +7770,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-120",
@@ -7673,7 +7792,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-121",
@@ -7694,7 +7814,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-122",
@@ -7715,7 +7836,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-123",
@@ -7736,7 +7858,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-124",
@@ -7757,7 +7880,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-125",
@@ -7778,7 +7902,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-126",
@@ -7799,7 +7924,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-127",
@@ -7820,7 +7946,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-128",
@@ -7841,7 +7968,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-129",
@@ -7862,7 +7990,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-130",
@@ -7883,7 +8012,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-131",
@@ -7904,7 +8034,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-132",
@@ -7925,7 +8056,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-133",
@@ -7946,7 +8078,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-134",
@@ -7967,7 +8100,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-135",
@@ -7988,7 +8122,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-136",
@@ -8009,7 +8144,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-137",
@@ -8030,7 +8166,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-138",
@@ -8051,7 +8188,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-139",
@@ -8072,7 +8210,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-140",
@@ -8093,7 +8232,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-141",
@@ -8114,7 +8254,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-142",
@@ -8135,7 +8276,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-143",
@@ -8156,7 +8298,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-144",
@@ -8177,7 +8320,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-145",
@@ -8198,7 +8342,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-146",
@@ -8219,7 +8364,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-147",
@@ -8240,7 +8386,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-148",
@@ -8261,7 +8408,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-149",
@@ -8282,7 +8430,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-150",
@@ -8303,7 +8452,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-151",
@@ -8324,7 +8474,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-152",
@@ -8345,7 +8496,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-153",
@@ -8366,7 +8518,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-154",
@@ -8387,7 +8540,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-155",
@@ -8408,7 +8562,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-156",
@@ -8429,7 +8584,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-157",
@@ -8450,7 +8606,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-158",
@@ -8471,14 +8628,15 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-159",
-      "title": "‘To Forgive is Divine Not Human’",
+      "title": "Edo's Souls",
       "authors": [
         {
-          "name": "Julia Aker Duany",
+          "name": "Stella Gaitano",
           "url": null
         }
       ],
@@ -8486,13 +8644,14 @@
         "South Sudan"
       ],
       "genre": "",
-      "description": "",
+      "description": "Edo's Souls is a compelling, multi-generational epic that sees the three main characters trapped in a nation gripped by the terrors of civil war, forcing each one to confront their past selves, and to resolve what is most important to them - love, family, or country. When a young Lucy-Eghino, who is coming of age in a 1970s village in southern Sudan, is beset by rumours of approaching violence, she has no choice but to flee - first to Juba, then northwards to Khartoum. Marco, a gentle young father, wages a daily battle to keep his family together while avoiding friction with any northerners. Peter, a soldier unsure of where his loyalties lie, is forced to carry out night raids searching for bands of rebels. Both The Literary Hub and Words without Borders list Edo's Souls as one of the forthcoming books that they are most looking forward to reading.",
       "firstPublishedYear": "",
       "language": "",
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": "https://static.fnac-static.com/multimedia/Images/FR/NR/7b/db/12/18013051/1507-1/tsp20240520213805/Edo-s-Souls.jpg"
     },
     {
       "id": "book-160",
@@ -8514,7 +8673,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-161",
@@ -8535,7 +8695,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-162",
@@ -8556,7 +8717,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-163",
@@ -8577,7 +8739,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-164",
@@ -8598,7 +8761,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-165",
@@ -8619,7 +8783,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-166",
@@ -8640,7 +8805,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-167",
@@ -8661,7 +8827,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-168",
@@ -8682,7 +8849,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-169",
@@ -8703,7 +8871,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-170",
@@ -8724,7 +8893,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-171",
@@ -8745,7 +8915,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-172",
@@ -8766,7 +8937,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-173",
@@ -8787,7 +8959,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-174",
@@ -8808,7 +8981,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-175",
@@ -8829,7 +9003,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-176",
@@ -8850,7 +9025,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-177",
@@ -8871,7 +9047,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-178",
@@ -8892,7 +9069,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-179",
@@ -8913,7 +9091,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-180",
@@ -8934,7 +9113,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-181",
@@ -8955,7 +9135,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-182",
@@ -8976,7 +9157,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-183",
@@ -8997,7 +9179,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-184",
@@ -9018,7 +9201,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-185",
@@ -9039,7 +9223,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-186",
@@ -9060,7 +9245,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-187",
@@ -9081,7 +9267,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-188",
@@ -9102,7 +9289,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-189",
@@ -9123,7 +9311,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-190",
@@ -9144,7 +9333,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-191",
@@ -9165,7 +9355,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-192",
@@ -9186,7 +9377,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-193",
@@ -9207,7 +9399,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-194",
@@ -9228,7 +9421,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-195",
@@ -9249,7 +9443,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     },
     {
       "id": "book-196",
@@ -9270,7 +9465,8 @@
       "format": "",
       "pages": "",
       "publicationDate": "",
-      "publisher": ""
+      "publisher": "",
+      "coverUrl": ""
     }
   ]
 }
